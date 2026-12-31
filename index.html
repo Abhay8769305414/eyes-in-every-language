@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eyes in Every Language</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- Interactive Typographic Canvas Stage -->
+    <section class="canvas-wrap" id="canvasWrap">
+      <canvas id="mosaicCanvas" aria-label="Pure typographic portrait of her eyes crafted from 'I love you' in 96 world languages"></canvas>
+
+      <!-- Title Watermark -->
+      <header class="brand-header">
+        <h1 class="brand-title">Eyes in Every Language</h1>
+        <span class="brand-subtitle">Pure typographic portrait</span>
+      </header>
+
+      <!-- Collapsible Control Bar -->
+      <div class="controls-anchor">
+        <button class="controls-toggle" id="controlsToggle" type="button" aria-expanded="false" aria-controls="controlsDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+            <circle cx="9" cy="6" r="2" fill="#08080c" />
+            <circle cx="15" cy="12" r="2" fill="#08080c" />
+            <circle cx="10" cy="18" r="2" fill="#08080c" />
+          </svg>
+          <span>Controls</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <div class="controls-drawer collapsed" id="controlsDrawer">
+          <!-- Density / Word Size -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="densitySlider">Density / Word Size</label>
+              <span class="control-value" id="densityValue">Portrait</span>
+            </div>
+            <input type="range" id="densitySlider" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Likeness & Tone Tuning -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Likeness &amp; Tone</span>
+              <button type="button" class="mini-link" id="resetToneBtn">Reset</button>
+            </div>
+            <div class="crop-sliders">
+              <div>
+                <div class="control-label-row">
+                  <label for="shadowLiftSlider">Shadow Lift / Brightness</label>
+                  <span class="control-value" id="shadowLiftValue">66%</span>
+                </div>
+                <input type="range" id="shadowLiftSlider" min="10" max="100" step="1" value="66" />
+              </div>
+              <div>
+                <div class="control-label-row">
+                  <label for="claritySlider">Contrast / Clarity</label>
+                  <span class="control-value" id="clarityValue">58%</span>
+                </div>
+                <input type="range" id="claritySlider" min="0" max="100" step="1" value="58" />
+              </div>
+              <div>
+                <div class="control-label-row">
+                  <label for="maskWidthSlider">Mask Width</label>
+                  <span class="control-value" id="maskWidthValue">84%</span>
+                </div>
+                <input type="range" id="maskWidthSlider" min="45" max="100" step="1" value="84" />
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Color Mode (text ink color only) -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Ink Color Mode</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Color Mode">
+              <button type="button" class="seg-btn active" data-mode="gold">Warm Gold</button>
+              <button type="button" class="seg-btn" data-mode="original">Original</button>
+              <button type="button" class="seg-btn" data-mode="white">Pure White</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Crop & Focus Controls -->
+          <div class="control-group">
+            <div class="crop-header">
+              <span class="control-label-row" style="margin:0;">Eye Crop &amp; Focus</span>
+              <button type="button" class="mini-link" id="resetCropBtn">Reset</button>
+            </div>
+            <div class="crop-preview-wrap">
+              <canvas id="cropPreviewCanvas" width="240" height="135"></canvas>
+            </div>
+            <div class="crop-sliders">
+              <div>
+                <div class="control-label-row">
+                  <label for="zoomSlider">Zoom</label>
+                  <span class="control-value" id="zoomValue">1.35×</span>
+                </div>
+                <input type="range" id="zoomSlider" min="1.0" max="2.6" step="0.02" value="1.35" />
+              </div>
+              <div>
+                <div class="control-label-row">
+                  <label for="panXSlider">Horizontal</label>
+                  <span class="control-value" id="panXValue">51%</span>
+                </div>
+                <input type="range" id="panXSlider" min="0" max="100" step="1" value="51" />
+              </div>
+              <div>
+                <div class="control-label-row">
+                  <label for="panYSlider">Vertical</label>
+                  <span class="control-value" id="panYValue">68%</span>
+                </div>
+                <input type="range" id="panYSlider" min="0" max="100" step="1" value="68" />
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Vignette Toggle -->
+          <div class="toggle-row">
+            <span>Feathered edge vignette</span>
+            <label class="switch">
+              <input type="checkbox" id="vignetteToggle" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Upload & Download Actions -->
+          <div class="control-group">
+            <input type="file" id="imageUpload" accept="image/*" hidden />
+            <button type="button" class="upload-btn" id="uploadTriggerBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Upload Custom Image</span>
+            </button>
+            <div class="upload-hint">or drag &amp; drop any photo onto the canvas</div>
+
+            <button type="button" class="download-btn" id="downloadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download PNG</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Zoom Phase Caption (fades gracefully as zoom completes) -->
+      <div class="zoom-caption" id="zoomCaption" aria-hidden="true">Every language, looking back at you</div>
+
+      <!-- Bottom Minimal Dock -->
+      <nav class="bottom-dock" aria-label="Portrait Controls">
+        <button type="button" class="dock-btn primary" id="replayBtn" title="Replay the cinematic camera zoom-out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          <span>Replay</span>
+        </button>
+
+        <div class="dock-sep"></div>
+
+        <button type="button" class="dock-btn" id="peekBtn" title="Hold or click to peek at the original cropped photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span class="btn-label-hide-sm">Peek</span>
+        </button>
+
+        <div class="dock-sep"></div>
+
+        <button type="button" class="dock-btn" id="dockDownloadBtn" title="Download high-resolution PNG portrait">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="btn-label-hide-sm">Save</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Sleek Glassmorphic Side Panel -->
+    <aside class="side-panel" id="sidePanel" aria-live="polite">
+      <div class="panel-top">
+        <span class="live-dot-wrap">
+          <span class="live-dot"></span>
+          <span>Translation</span>
+        </span>
+        <button type="button" class="pin-badge" id="unpinBtn" title="Click to unpin">
+          <span>Pinned ×</span>
+        </button>
+      </div>
+
+      <div class="panel-center">
+        <!-- Poetic Default State -->
+        <div class="panel-empty" id="panelEmpty">
+          <div class="empty-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p class="empty-prompt">Move your cursor over her eyes to read every &ldquo;I love you&rdquo;.</p>
+          <p class="empty-sub">Crafted purely from ink and light — zero background photo. Click any phrase to pin it here while you read.</p>
+        </div>
+
+        <!-- Active Word Detail State -->
+        <div class="panel-detail hidden" id="panelDetail">
+          <div class="detail-meta-row">
+            <span class="color-swatch" id="detailSwatch"></span>
+            <span class="detail-meta-label">Whispered in ink</span>
+          </div>
+
+          <h2 class="detail-phrase" id="detailPhrase">Je t&rsquo;aime</h2>
+
+          <div class="detail-rule"></div>
+
+          <div class="detail-block">
+            <span class="detail-label">Language</span>
+            <p class="detail-language" id="detailLanguage">French</p>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Pronunciation</span>
+            <p class="detail-pronunciation" id="detailPronunciation">Zhuh tem</p>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Meaning &amp; Nuance</span>
+            <p class="detail-nuance" id="detailNuance">Timeless, intimate, and deeply romantic.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <div class="stats-line">
+          <span id="langCountStat">96 languages</span>
+          <span id="wordCountStat">— words</span>
+        </div>
+        <div class="footer-note">Zero background photo on canvas — every highlight and shadow is pure typography rendered locally in your browser.</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Drag & Drop Overlay -->
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-card">
+      <h2>Release to transform</h2>
+      <p>Your image stays 100% private in your browser</p>
+    </div>
+  </div>
+
+  <script src="default-image.js"></script>
+  <script src="languages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+node_modules/
+
+# Keep original uncropped source photo local-only
+assets/source.jpg
